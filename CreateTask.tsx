@@ -1,31 +1,29 @@
 import React from 'react';
 import { View, TextInput, Button, StyleSheet } from 'react-native';
+import { useTrackedState, useDispatch } from './store';
 
-interface Props {
-  input: string;
-  setInput: (text: string) => void;
-  addTask: () => void;
-}
+export default function CreateTask() {
+  const state = useTrackedState();
+  const dispatch = useDispatch();
 
-export default function CreateTask({ input, setInput, addTask }: Props) {
   return (
-    <View style={styles.inputRow}> 
-        <TextInput 
-            style={styles.input} 
-            value={input} 
-            onChangeText={setInput} 
-            placeholder="Add item" 
-        /> 
-        <Button title="Add" onPress={addTask} /> 
-    </View> 
+    <View style={styles.inputRow}>
+      <TextInput
+        style={styles.input}
+        value={state.input}
+        onChangeText={text => dispatch({ type: 'SET_INPUT', text })}
+        placeholder="Add task"
+      />
+      <Button title="Add" onPress={() => dispatch({ type: 'ADD_TASK' })} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  inputRow: { 
-    flexDirection: 'row', 
-    marginBottom: 16, 
-  }, 
+  inputRow: {
+    flexDirection: 'row',
+    marginBottom: 16,
+  },
   input: {
     flex: 1,
     borderWidth: 1,

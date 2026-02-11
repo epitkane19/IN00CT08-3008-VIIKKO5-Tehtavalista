@@ -1,28 +1,30 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet } from 'react-native';
-import { Task } from './App';
+import { Task } from './store';
+import { useDispatch } from './store';
 
 interface Props {
   task: Task;
-  toggleTask: (id: string) => void;
 }
 
-export default function TaskDone({ task, toggleTask }: Props) {
+export default function TaskDone({ task }: Props) {
+  const dispatch = useDispatch();
+
   return (
-    <Pressable onPress={() => toggleTask(task.id)}>
+    <Pressable onPress={() => dispatch({ type: 'TOGGLE_TASK', id: task.id })}>
       <Text style={[styles.taskText, task.done && styles.taskDone]}>
-        {task.name}
+        {task.title}
       </Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  taskText: { 
-    fontSize: 16, 
-    paddingVertical: 8, 
-  }, 
-  taskDone: { 
-    textDecorationLine: 'line-through', 
-  }, 
+  taskText: {
+    fontSize: 16,
+    paddingVertical: 8,
+  },
+  taskDone: {
+    textDecorationLine: 'line-through',
+  },
 });
